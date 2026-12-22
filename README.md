@@ -1,4 +1,18 @@
 
+<p align="center">
+  <img src="https://cdn.simpleicons.org/gnubash/4EAA25" width="70" height="70" alt="Bash"/>
+  <img src="https://cdn.simpleicons.org/linux/FCC624" width="70" height="70" alt="Linux"/>
+  <img src="https://cdn.simpleicons.org/ubuntu/E95420" width="70" height="70" alt="Ubuntu"/>
+  <img src="https://cdn.simpleicons.org/git/F05032" width="70" height="70" alt="Git"/>
+  <img src="https://cdn.simpleicons.org/cloudinary/3448C5" width="70" height="70" alt="Cloudinary"/>
+  <img src="https://cdn.simpleicons.org/github/24292F" width="70" height="70" alt="GitHub"/>
+  <img src="https://cdn.simpleicons.org/githubpages/24292F" width="70" height="70" alt="GitHub Pages"/>
+</p>
+
+
+
+
+
 
 # TP4 — Automatisation complète en Bash
 
