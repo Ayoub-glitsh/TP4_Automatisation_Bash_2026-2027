@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="560" viewBox="0 0 860 560">
+<defs><style>
+.bg  { fill: #282a36; }
+.bar { fill: #343746; }
+.t   { font: 13px 'Monaco','Consolas','DejaVu Sans Mono',monospace; }
+.w   { fill: #f8f8f2; }
+.g   { fill: #50fa7b; }
+.c   { fill: #8be9fd; }
+.y   { fill: #f1fa8c; }
+.p   { fill: #bd93f9; }
+.r   { fill: #ff5555; }
+.m   { fill: #6272a4; }
+.line{ opacity:0; animation: appear 30s ease infinite; }
+.l1 { animation-delay:  0.0s; }
+.l2 { animation-delay:  1.8s; }
+.l3 { animation-delay:  3.6s; }
+.l4 { animation-delay:  5.4s; }
+.l5 { animation-delay:  7.2s; }
+.l6 { animation-delay:  9.0s; }
+.l7 { animation-delay: 10.8s; }
+.l8 { animation-delay: 12.6s; }
+.l9 { animation-delay: 14.4s; }
+.l10{ animation-delay: 16.2s; }
+.l11{ animation-delay: 18.0s; }
+.l12{ animation-delay: 19.8s; }
+.l13{ animation-delay: 21.6s; }
+.l14{ animation-delay: 23.4s; }
+@keyframes appear {
+  0%,3%   { opacity:0; }
+  6%,88%  { opacity:1; }
+  95%,100%{ opacity:0; }
+}
+.cur { animation: blink 1s steps(2,start) infinite; fill:#f8f8f2; }
+@keyframes blink { to { visibility:hidden; } }
+</style></defs>
+
+<rect class="bg" width="860" height="560" rx="10"/>
+<rect class="bar" x="0" y="0" width="860" height="36" rx="10"/>
+<rect class="bar" x="0" y="26" width="860" height="10"/>
+<circle cx="20" cy="18" r="6" fill="#ff5555"/>
+<circle cx="40" cy="18" r="6" fill="#f1fa8c"/>
+<circle cx="60" cy="18" r="6" fill="#50fa7b"/>
+<text x="430" y="23" text-anchor="middle" class="t w">ayoub@ayoub-ThinkPad-X260: ~/TP4_SE — Exercice 5 (sauvegarde)</text>
+
+<g transform="translate(18,58)">
+
+<!-- cas : sans argument -->
+<g class="line l1">
+  <text class="t g" y="0">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="0">:</text>
+  <text class="t c" x="216" y="0">~/TP4_SE</text>
+  <text class="t w" x="288" y="0">$ bash scripts/exercice-05/sauvegarde_service.sh</text>
+</g>
+<g class="line l2">
+  <text class="t r" y="20">✖  Usage : ./sauvegarde_service.sh &lt;dossier&gt;</text>
+  <text class="t m" y="36">   → exit 1  (-z "$1")</text>
+</g>
+
+<!-- cas : dossier vide -->
+<g class="line l3">
+  <text class="t g" y="62">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="62">:</text>
+  <text class="t c" x="216" y="62">~/TP4_SE</text>
+  <text class="t w" x="288" y="62">$ bash scripts/exercice-05/sauvegarde_service.sh Dossier_Test</text>
+</g>
+<g class="line l4">
+  <text class="t y" y="82">⚠  Sauvegarde annulée : le dossier est vide</text>
+  <text class="t m" y="98">   → exit 0  (nb = 0)</text>
+</g>
+
+<!-- cas : dossier valide -->
+<g class="line l5">
+  <text class="t g" y="124">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="124">:</text>
+  <text class="t c" x="216" y="124">~/TP4_SE</text>
+  <text class="t w" x="288" y="124">$ bash scripts/exercice-05/sauvegarde_service.sh Compta_Validee</text>
+</g>
+<g class="line l6">
+  <text class="t g" y="144">✔  Sauvegarde réussie : archive_Compta_Validee_2026-12-22.tar.gz (2 fichier(s))</text>
+</g>
+
+<!-- ls archive -->
+<g class="line l7">
+  <text class="t g" y="170">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="170">:</text>
+  <text class="t c" x="216" y="170">~/TP4_SE</text>
+  <text class="t w" x="288" y="170">$ ls -l archive_Compta_Validee_*.tar.gz</text>
+</g>
+<g class="line l8">
+  <text class="t r" y="190">-r-------- 1 ayoub ayoub 212 Dec 22 16:27  archive_Compta_Validee_2026-12-22.tar.gz</text>
+  <text class="t m" y="206">             └── chmod 400 : r--------  (lecture seule propriétaire)</text>
+</g>
+
+<!-- tar -tzf -->
+<g class="line l9">
+  <text class="t g" y="232">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="232">:</text>
+  <text class="t c" x="216" y="232">~/TP4_SE</text>
+  <text class="t w" x="288" y="232">$ tar -tzf archive_Compta_Validee_2026-12-22.tar.gz</text>
+</g>
+<g class="line l10">
+  <text class="t c" y="252">Compta_Validee/</text>
+</g>
+<g class="line l11">
+  <text class="t c" y="270">Compta_Validee/bilan_T1.csv</text>
+</g>
+<g class="line l12">
+  <text class="t c" y="288">Compta_Validee/factures_avril.csv</text>
+</g>
+
+<!-- cat log -->
+<g class="line l13">
+  <text class="t g" y="314">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="314">:</text>
+  <text class="t c" x="216" y="314">~/TP4_SE</text>
+  <text class="t w" x="288" y="314">$ cat historique_backups.log</text>
+</g>
+<g class="line l14">
+  <text class="t p" y="334">2026-12-22 | dossier : Compta_Validee | fichiers : 2 | archive : archive_Compta_Validee_2026-12-22.tar.gz</text>
+</g>
+
+<text class="t cur" y="366">▮</text>
+
+</g>
+</svg>

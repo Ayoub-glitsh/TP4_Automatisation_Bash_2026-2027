@@ -132,6 +132,12 @@ See [docs/installation.md](docs/installation.md) for the full setup guide.
 
 ### Exercise 1 — System Audit (`diagnostic_poste.sh`)
 
+**First run**
+![Exercise 1 — first run](docs/screenshots/ex1-first-run.svg)
+
+**Second run**
+![Exercise 1 — second run](docs/screenshots/ex1-second-run.svg)
+
 **What it does:**  
 Displays a formatted header with `$USER`, `$HOSTNAME`, `$HOME`, and a random session ID.
 Checks whether `$HOME/Archives_Compta` exists, creates it if not, then appends a
@@ -175,6 +181,8 @@ Répertoire d'archives déjà prêt
 
 ### Exercise 2 — File Integrity Check (`controle_fichier.sh`)
 
+![Exercise 2 — all cases](docs/screenshots/ex2-all-cases.svg)
+
 **What it does:**  
 Takes one argument and applies a four-branch decision tree to validate the target
 before any accounting process runs.
@@ -198,6 +206,8 @@ bash scripts/exercice-02/controle_fichier.sh <target>
 ---
 
 ### Exercise 3 — Batch CSV Sorting (`tri_mensuel.sh`)
+
+![Exercise 3 — tri mensuel](docs/screenshots/ex3-tri.svg)
 
 **What it does:**  
 Loops over all `.csv` files in `Boite_Reception/`. Non-empty files are copied to
@@ -242,6 +252,8 @@ ls -l Compta_Validee/
 
 ### Exercise 4 — Purchase Order Generation (`lot_bons_commande.sh`)
 
+![Exercise 4 — validation and generation](docs/screenshots/ex4-validation.svg)
+
 **What it does:**  
 Loop 1 (validation) keeps prompting until the user enters an integer between 1 and 20.
 Loop 2 (generation) creates `BC_2026_1.txt` through `BC_2026_N.txt` in `Bons_Commande/`.
@@ -271,6 +283,8 @@ Bon de commande N° 3 | Émis par : ayoub | Statut : En attente
 ---
 
 ### Exercise 5 — Compressed Backup (`sauvegarde_service.sh`) *(optional)*
+
+![Exercise 5 — backup](docs/screenshots/ex5-backup.svg)
 
 **What it does:**  
 Receives a directory path, counts regular files, creates a `tar.gz` archive named

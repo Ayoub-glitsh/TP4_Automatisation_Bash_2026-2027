@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="540" viewBox="0 0 860 540">
+<defs><style>
+.bg  { fill: #282a36; }
+.bar { fill: #343746; }
+.t   { font: 13px 'Monaco','Consolas','DejaVu Sans Mono',monospace; }
+.w   { fill: #f8f8f2; }
+.g   { fill: #50fa7b; }
+.c   { fill: #8be9fd; }
+.y   { fill: #f1fa8c; }
+.p   { fill: #bd93f9; }
+.r   { fill: #ff5555; }
+.m   { fill: #6272a4; }
+.line{ opacity:0; animation: appear 28s ease infinite; }
+.l1 { animation-delay:  0.0s; }
+.l2 { animation-delay:  1.8s; }
+.l3 { animation-delay:  3.6s; }
+.l4 { animation-delay:  5.4s; }
+.l5 { animation-delay:  7.2s; }
+.l6 { animation-delay:  9.0s; }
+.l7 { animation-delay: 10.8s; }
+.l8 { animation-delay: 12.6s; }
+.l9 { animation-delay: 14.4s; }
+.l10{ animation-delay: 16.2s; }
+.l11{ animation-delay: 18.0s; }
+.l12{ animation-delay: 19.8s; }
+@keyframes appear {
+  0%,3%   { opacity:0; }
+  6%,88%  { opacity:1; }
+  95%,100%{ opacity:0; }
+}
+.cur { animation: blink 1s steps(2,start) infinite; fill:#f8f8f2; }
+@keyframes blink { to { visibility:hidden; } }
+</style></defs>
+
+<rect class="bg" width="860" height="540" rx="10"/>
+<rect class="bar" x="0" y="0" width="860" height="36" rx="10"/>
+<rect class="bar" x="0" y="26" width="860" height="10"/>
+<circle cx="20" cy="18" r="6" fill="#ff5555"/>
+<circle cx="40" cy="18" r="6" fill="#f1fa8c"/>
+<circle cx="60" cy="18" r="6" fill="#50fa7b"/>
+<text x="430" y="23" text-anchor="middle" class="t w">ayoub@ayoub-ThinkPad-X260: ~/TP4_SE — Exercice 4 (bons de commande)</text>
+
+<g transform="translate(18,58)">
+
+<!-- launch -->
+<g class="line l1">
+  <text class="t g" y="0">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="0">:</text>
+  <text class="t c" x="216" y="0">~/TP4_SE</text>
+  <text class="t w" x="288" y="0">$ bash scripts/exercice-04/lot_bons_commande.sh</text>
+</g>
+
+<!-- saisie -3 refusée -->
+<g class="line l2">
+  <text class="t w" y="22">Nombre de bons de commande à générer (1 à 20) : </text>
+  <text class="t r" x="386" y="22">-3</text>
+</g>
+<g class="line l3">
+  <text class="t r" y="40">✖  Valeur refusée (-3). Veuillez saisir un entier entre 1 et 20.</text>
+  <text class="t m" y="56">   → while : -3 ≤ 0  →  boucle continue</text>
+</g>
+
+<!-- saisie 50 refusée -->
+<g class="line l4">
+  <text class="t w" y="80">Nombre de bons de commande à générer (1 à 20) : </text>
+  <text class="t r" x="386" y="80">50</text>
+</g>
+<g class="line l5">
+  <text class="t r" y="98">✖  Valeur refusée (50). Veuillez saisir un entier entre 1 et 20.</text>
+  <text class="t m" y="114">   → while : 50 &gt; 20  →  boucle continue</text>
+</g>
+
+<!-- saisie 4 acceptée -->
+<g class="line l6">
+  <text class="t w" y="138">Nombre de bons de commande à générer (1 à 20) : </text>
+  <text class="t g" x="386" y="138">4</text>
+</g>
+<g class="line l7">
+  <text class="t g" y="156">✔  Valeur acceptée : 4 bon(s) de commande à générer.</text>
+  <text class="t m" y="172">   → 1 ≤ 4 ≤ 20  →  boucle s'arrête</text>
+</g>
+
+<!-- génération -->
+<g class="line l8">
+  <text class="t g" y="196">4 bon(s) de commande généré(s) dans Bons_Commande/</text>
+</g>
+
+<!-- ls -->
+<g class="line l9">
+  <text class="t g" y="222">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="222">:</text>
+  <text class="t c" x="216" y="222">~/TP4_SE</text>
+  <text class="t w" x="288" y="222">$ ls -l Bons_Commande/</text>
+</g>
+<g class="line l10">
+  <text class="t m" y="242">-rw-r--r-- 1 ayoub ayoub 64  BC_2026_1.txt</text>
+</g>
+<g class="line l11">
+  <text class="t m" y="260">-rw-r--r-- 1 ayoub ayoub 64  BC_2026_2.txt</text>
+</g>
+<g class="line l12">
+  <text class="t m" y="278">-rw-r--r-- 1 ayoub ayoub 64  BC_2026_3.txt</text>
+</g>
+
+<text class="t m" y="296">-rw-r--r-- 1 ayoub ayoub 64  BC_2026_4.txt</text>
+
+<text class="t cur" y="326">▮</text>
+
+<!-- cat BC_2026_3 -->
+<text class="t m" y="364">— cat Bons_Commande/BC_2026_3.txt ———————————————————————</text>
+<text class="t p" y="382">Bon de commande N° 3 | Émis par : ayoub | Statut : En attente</text>
+
+</g>
+</svg>

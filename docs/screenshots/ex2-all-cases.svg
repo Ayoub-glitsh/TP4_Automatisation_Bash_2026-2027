@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="560" viewBox="0 0 860 560">
+<defs><style>
+.bg  { fill: #282a36; }
+.bar { fill: #343746; }
+.t   { font: 13px 'Monaco','Consolas','DejaVu Sans Mono',monospace; }
+.w   { fill: #f8f8f2; }
+.g   { fill: #50fa7b; }
+.c   { fill: #8be9fd; }
+.y   { fill: #f1fa8c; }
+.p   { fill: #bd93f9; }
+.r   { fill: #ff5555; }
+.m   { fill: #6272a4; }
+.line{ opacity:0; animation: appear 28s ease infinite; }
+.l1 { animation-delay:  0.0s; }
+.l2 { animation-delay:  2.0s; }
+.l3 { animation-delay:  4.0s; }
+.l4 { animation-delay:  6.0s; }
+.l5 { animation-delay:  8.0s; }
+.l6 { animation-delay: 10.0s; }
+.l7 { animation-delay: 12.0s; }
+.l8 { animation-delay: 14.0s; }
+.l9 { animation-delay: 16.0s; }
+.l10{ animation-delay: 18.0s; }
+.l11{ animation-delay: 20.0s; }
+.l12{ animation-delay: 22.0s; }
+@keyframes appear {
+  0%,3%   { opacity:0; }
+  6%,88%  { opacity:1; }
+  95%,100%{ opacity:0; }
+}
+.cur { animation: blink 1s steps(2,start) infinite; fill:#f8f8f2; }
+@keyframes blink { to { visibility:hidden; } }
+</style></defs>
+
+<rect class="bg" width="860" height="560" rx="10"/>
+<rect class="bar" x="0" y="0" width="860" height="36" rx="10"/>
+<rect class="bar" x="0" y="26" width="860" height="10"/>
+<circle cx="20" cy="18" r="6" fill="#ff5555"/>
+<circle cx="40" cy="18" r="6" fill="#f1fa8c"/>
+<circle cx="60" cy="18" r="6" fill="#50fa7b"/>
+<text x="430" y="23" text-anchor="middle" class="t w">ayoub@ayoub-ThinkPad-X260: ~/TP4_SE — Exercice 2 (tous les cas)</text>
+
+<g transform="translate(18,58)">
+
+<!-- CAS 1 : sans argument -->
+<g class="line l1">
+  <text class="t g" y="0">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="0">:</text>
+  <text class="t c" x="216" y="0">~/TP4_SE</text>
+  <text class="t w" x="288" y="0">$ bash controle_fichier.sh</text>
+</g>
+<g class="line l2">
+  <text class="t r" y="20">✖  Erreur : Argument manquant ou cible introuvable</text>
+  <text class="t m" y="36">   → exit 1  (Cas 1 : -z "$1")</text>
+</g>
+
+<!-- CAS 2 : répertoire -->
+<g class="line l3">
+  <text class="t g" y="66">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="66">:</text>
+  <text class="t c" x="216" y="66">~/TP4_SE</text>
+  <text class="t w" x="288" y="66">$ bash controle_fichier.sh Dossier_Test/</text>
+</g>
+<g class="line l4">
+  <text class="t y" y="86">⚠  Attention : Il s'agit d'un dossier, pas d'un fichier</text>
+  <text class="t m" y="102">   → Cas 2 : [ -d "$1" ]</text>
+</g>
+
+<!-- CAS 4 : fichier vide -->
+<g class="line l5">
+  <text class="t g" y="132">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="132">:</text>
+  <text class="t c" x="216" y="132">~/TP4_SE</text>
+  <text class="t w" x="288" y="132">$ bash controle_fichier.sh vide.csv</text>
+</g>
+<g class="line l6">
+  <text class="t r" y="152">✖  Fichier rejeté (vide ou illisible)</text>
+  <text class="t m" y="168">   → Cas 4 : test -s échoue (taille = 0)</text>
+</g>
+
+<!-- CAS 3 : fichier valide -->
+<g class="line l7">
+  <text class="t g" y="198">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="198">:</text>
+  <text class="t c" x="216" y="198">~/TP4_SE</text>
+  <text class="t w" x="288" y="198">$ bash controle_fichier.sh ventes_mars.csv</text>
+</g>
+<g class="line l8">
+  <text class="t g" y="218">✔  Fichier valide : </text>
+  <text class="t p" x="148" y="218">2</text>
+  <text class="t g" x="160" y="218"> facture(s) impayée(s) détectée(s)</text>
+  <text class="t m" y="234">   → Cas 3 : -f &amp;&amp; -s &amp;&amp; -r  |  grep "Impaye" | wc -l → 2</text>
+</g>
+
+<!-- chmod u-r -->
+<g class="line l9">
+  <text class="t g" y="264">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="264">:</text>
+  <text class="t c" x="216" y="264">~/TP4_SE</text>
+  <text class="t w" x="288" y="264">$ chmod u-r ventes_mars.csv</text>
+</g>
+<g class="line l10">
+  <text class="t g" y="284">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="284">:</text>
+  <text class="t c" x="216" y="284">~/TP4_SE</text>
+  <text class="t w" x="288" y="284">$ bash controle_fichier.sh ventes_mars.csv</text>
+</g>
+<g class="line l11">
+  <text class="t r" y="304">✖  Fichier rejeté (vide ou illisible)</text>
+  <text class="t m" y="320">   → Cas 4 : test -r échoue  (droits : --w-r--r--)</text>
+</g>
+
+<!-- chmod u+r -->
+<g class="line l12">
+  <text class="t g" y="350">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="350">:</text>
+  <text class="t c" x="216" y="350">~/TP4_SE</text>
+  <text class="t w" x="288" y="350">$ chmod u+r ventes_mars.csv  </text>
+  <text class="t m" x="490" y="350">← droit rétabli</text>
+</g>
+
+<text class="t cur" y="390">▮</text>
+
+</g>
+</svg>

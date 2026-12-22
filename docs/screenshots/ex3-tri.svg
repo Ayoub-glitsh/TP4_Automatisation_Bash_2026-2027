@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="580" viewBox="0 0 860 580">
+<defs><style>
+.bg  { fill: #282a36; }
+.bar { fill: #343746; }
+.t   { font: 13px 'Monaco','Consolas','DejaVu Sans Mono',monospace; }
+.w   { fill: #f8f8f2; }
+.g   { fill: #50fa7b; }
+.c   { fill: #8be9fd; }
+.y   { fill: #f1fa8c; }
+.p   { fill: #bd93f9; }
+.r   { fill: #ff5555; }
+.m   { fill: #6272a4; }
+.line{ opacity:0; animation: appear 30s ease infinite; }
+.l1 { animation-delay:  0.0s; }
+.l2 { animation-delay:  1.5s; }
+.l3 { animation-delay:  3.0s; }
+.l4 { animation-delay:  4.5s; }
+.l5 { animation-delay:  6.0s; }
+.l6 { animation-delay:  7.5s; }
+.l7 { animation-delay:  9.0s; }
+.l8 { animation-delay: 10.5s; }
+.l9 { animation-delay: 12.0s; }
+.l10{ animation-delay: 13.5s; }
+.l11{ animation-delay: 15.0s; }
+.l12{ animation-delay: 16.5s; }
+.l13{ animation-delay: 18.0s; }
+.l14{ animation-delay: 19.5s; }
+.l15{ animation-delay: 21.0s; }
+@keyframes appear {
+  0%,3%   { opacity:0; }
+  6%,88%  { opacity:1; }
+  95%,100%{ opacity:0; }
+}
+.cur { animation: blink 1s steps(2,start) infinite; fill:#f8f8f2; }
+@keyframes blink { to { visibility:hidden; } }
+</style></defs>
+
+<rect class="bg" width="860" height="580" rx="10"/>
+<rect class="bar" x="0" y="0" width="860" height="36" rx="10"/>
+<rect class="bar" x="0" y="26" width="860" height="10"/>
+<circle cx="20" cy="18" r="6" fill="#ff5555"/>
+<circle cx="40" cy="18" r="6" fill="#f1fa8c"/>
+<circle cx="60" cy="18" r="6" fill="#50fa7b"/>
+<text x="430" y="23" text-anchor="middle" class="t w">ayoub@ayoub-ThinkPad-X260: ~/TP4_SE — Exercice 3 (tri mensuel)</text>
+
+<g transform="translate(18,58)">
+
+<!-- ls avant -->
+<g class="line l1">
+  <text class="t g" y="0">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="0">:</text>
+  <text class="t c" x="216" y="0">~/TP4_SE</text>
+  <text class="t w" x="288" y="0">$ ls -l Boite_Reception/</text>
+</g>
+<g class="line l2">
+  <text class="t m" y="18">-rw-r--r-- 1 ayoub ayoub  16  bilan_T1.csv</text>
+</g>
+<g class="line l3">
+  <text class="t m" y="36">-rw-r--r-- 1 ayoub ayoub  16  factures_avril.csv</text>
+</g>
+<g class="line l4">
+  <text class="t m" y="54">-rw-r--r-- 1 ayoub ayoub   0  releve_banque.csv</text>
+  <text class="t r" x="344" y="54">  ← vide</text>
+</g>
+<g class="line l5">
+  <text class="t m" y="72">-rw-r--r-- 1 ayoub ayoub   0  note_interne.txt</text>
+  <text class="t m" x="344" y="72">  ← ignoré (.txt)</text>
+</g>
+<g class="line l6">
+  <text class="t m" y="90">-rw-r--r-- 1 ayoub ayoub   0  affiche.pdf</text>
+  <text class="t m" x="344" y="90">    ← ignoré (.pdf)</text>
+</g>
+
+<!-- execution -->
+<g class="line l7">
+  <text class="t g" y="118">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="118">:</text>
+  <text class="t c" x="216" y="118">~/TP4_SE</text>
+  <text class="t w" x="288" y="118">$ bash scripts/exercice-03/tri_mensuel.sh</text>
+</g>
+<g class="line l8">
+  <text class="t g" y="138">[OK] Archivé et sécurisé : bilan_T1.csv</text>
+</g>
+<g class="line l9">
+  <text class="t g" y="156">[OK] Archivé et sécurisé : factures_avril.csv</text>
+</g>
+<g class="line l10">
+  <text class="t r" y="174">[ALERTE] Fichier vide déplacé en quarantaine : releve_banque.csv</text>
+</g>
+<g class="line l11">
+  <text class="t w" y="194">Tri terminé.</text>
+</g>
+
+<!-- ls Compta_Validee -->
+<g class="line l12">
+  <text class="t g" y="222">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="222">:</text>
+  <text class="t c" x="216" y="222">~/TP4_SE</text>
+  <text class="t w" x="288" y="222">$ ls -l Compta_Validee/</text>
+</g>
+<g class="line l13">
+  <text class="t g" y="242">-rw-r----- 1 ayoub ayoub 16  bilan_T1.csv</text>
+  <text class="t p" x="274" y="242">  ← 640 rw-r-----</text>
+</g>
+<g class="line l14">
+  <text class="t g" y="260">-rw-r----- 1 ayoub ayoub 16  factures_avril.csv</text>
+  <text class="t p" x="314" y="260">← 640 rw-r-----</text>
+</g>
+
+<!-- ls Quarantaine -->
+<g class="line l15">
+  <text class="t g" y="288">ayoub@ayoub-ThinkPad-X260</text><text class="t w" x="208" y="288">:</text>
+  <text class="t c" x="216" y="288">~/TP4_SE</text>
+  <text class="t w" x="288" y="288">$ ls -l Quarantaine_Vides/</text>
+</g>
+
+<text class="t m" y="310">-rw-r--r-- 1 ayoub ayoub  0  releve_banque.csv</text>
+
+<text class="t cur" y="346">▮</text>
+
+<!-- legend -->
+<text class="t m" y="380">— Résumé ————————————————————————————————————————————————</text>
+<text class="t g" y="398">  CSV non vides → Compta_Validee/  (chmod 640 : rw-r-----)</text>
+<text class="t r" y="416">  CSV vides     → Quarantaine_Vides/</text>
+<text class="t m" y="434">  .txt / .pdf   → ignorés par la boucle for *.csv</text>
+
+</g>
+</svg>
