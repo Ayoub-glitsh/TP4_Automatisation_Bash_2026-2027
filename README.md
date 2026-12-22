@@ -1,122 +1,117 @@
-
-
-
-
-
 # TP4 — Automatisation complète en Bash
 
 ![Bash](https://img.shields.io/badge/Shell-Bash-4EAA25?logo=gnubash&logoColor=white)
 ![Linux](https://img.shields.io/badge/OS-Linux-FCC624?logo=linux&logoColor=black)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04_LTS-E95420?logo=ubuntu&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-blue.svg)
-![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
+![Statut](https://img.shields.io/badge/Statut-Complet-brightgreen)
 
-> A collection of practical Bash scripting exercises covering system auditing,
-> file validation, file permissions, loops, user input validation, and automated
-> backups on Ubuntu Linux.
-
----
-
-## Project Overview
-
-This repository contains the five Bash scripts developed for **TP 4 — Automatisation
-complète en Bash**, a lab session from the *Systèmes d'exploitation* module at
-**Université Moulay Ismaïl, Faculté d'Économie et de Gestion — Errachidia**.
-
-Each exercise isolates one or more core Bash concepts and builds toward a realistic
-Linux administration scenario: auditing a workstation, validating accounting files,
-sorting documents by batch, generating numbered purchase orders, and creating
-compressed backups with an audit trail.
+> Cinq scripts Bash pratiques couvrant l'audit système, la validation de fichiers,
+> les permissions, les boucles, la validation de saisie et la sauvegarde automatisée
+> sous Ubuntu Linux.
 
 ---
 
-## Learning Objectives
+## Présentation du projet
 
-By working through these exercises you will be able to:
+Ce dépôt contient les cinq scripts Bash développés dans le cadre du **TP 4 — Automatisation
+complète en Bash**, séance de travaux pratiques du module *Systèmes d'exploitation* à
+l'**Université Moulay Ismaïl, Faculté d'Économie et de Gestion — Errachidia**.
 
-- Use **environment variables** (`$USER`, `$HOME`, `$HOSTNAME`, `$RANDOM`, `$SECONDS`)
-- Write **conditional statements** with `if / elif / else / fi`
-- Apply **file and directory tests** (`-d`, `-f`, `-s`, `-r`, `-e`, `-z`)
-- Combine conditions with **`&&` (AND)** and **`||` (OR)**
-- Iterate over files with a **`for` loop**
-- Validate user input with a **`while` loop**
-- Use **command substitution** `$(...)` to capture command output
-- Control **file permissions** with `chmod` (640, 400, u-r, u+r)
-- Redirect output with `>` (overwrite) and `>>` (append)
-- Create **compressed archives** with `tar -czf` and inspect them with `tar -tzf`
-- Write **log files** that accumulate entries across multiple runs
-- Build **reusable, argument-driven** scripts with `$1`
+Chaque exercice isole un ou plusieurs concepts fondamentaux de Bash et s'inscrit dans
+un scénario réaliste d'administration Linux : audit d'un poste de travail, validation
+de fichiers comptables, tri par lot, génération de bons de commande numérotés et
+création de sauvegardes compressées avec journal de suivi.
 
 ---
 
-## Repository Structure
+## Objectifs pédagogiques
+
+À l'issue de ces exercices, vous serez capable de :
+
+- Utiliser les **variables d'environnement** (`$USER`, `$HOME`, `$HOSTNAME`, `$RANDOM`, `$SECONDS`)
+- Écrire des **structures conditionnelles** avec `if / elif / else / fi`
+- Appliquer des **tests sur les fichiers et répertoires** (`-d`, `-f`, `-s`, `-r`, `-e`, `-z`)
+- Combiner des conditions avec **`&&` (ET)** et **`||` (OU)**
+- Parcourir des fichiers avec une **boucle `for`**
+- Valider une saisie utilisateur avec une **boucle `while`**
+- Capturer la sortie d'une commande grâce à la **substitution `$(...)`**
+- Contrôler les **permissions** avec `chmod` (640, 400, u-r, u+r)
+- Rediriger la sortie avec `>` (écrasement) et `>>` (ajout)
+- Créer des **archives compressées** avec `tar -czf` et les inspecter avec `tar -tzf`
+- Écrire des **fichiers journaux** qui accumulent les entrées d'une exécution à l'autre
+- Construire des scripts **réutilisables et paramétrables** via `$1`
+
+---
+
+## Structure du dépôt
 
 ```
-tp4-automatisation-bash/
+TP4_Automatisation_Bash_2026-2027/
 │
-├── README.md                   ← You are here
-├── LICENSE                     ← MIT License
-├── .gitignore                  ← Excludes logs, archives, generated dirs
-├── .editorconfig               ← Consistent formatting across editors
+├── README.md                   ← Vous êtes ici
+├── LICENSE                     ← Licence MIT
+├── .gitignore                  ← Exclut les journaux, archives et dossiers générés
+├── .editorconfig               ← Formatage uniforme entre éditeurs
 │
 ├── scripts/
 │   ├── exercice-01/
-│   │   └── diagnostic_poste.sh      ← System audit and environment check
+│   │   └── diagnostic_poste.sh      ← Audit système et contrôle d'environnement
 │   ├── exercice-02/
-│   │   └── controle_fichier.sh      ← File integrity and permission check
+│   │   └── controle_fichier.sh      ← Contrôle d'intégrité et de droits
 │   ├── exercice-03/
-│   │   └── tri_mensuel.sh           ← Batch CSV sorting with for loop
+│   │   └── tri_mensuel.sh           ← Tri de fichiers CSV par lot (boucle for)
 │   ├── exercice-04/
-│   │   └── lot_bons_commande.sh     ← Purchase-order generation with while loop
+│   │   └── lot_bons_commande.sh     ← Génération de bons de commande (boucle while)
 │   └── exercice-05/
-│       └── sauvegarde_service.sh    ← Compressed and logged backup (optional)
+│       └── sauvegarde_service.sh    ← Sauvegarde compressée et journalisée (optionnel)
 │
 ├── examples/
-│   ├── ventes_mars.csv              ← Sample CSV for Exercise 2
+│   ├── ventes_mars.csv              ← Fichier CSV d'exemple pour l'exercice 2
 │   └── sample-data/
 │       └── README.md
 │
 ├── docs/
-│   ├── installation.md              ← Setup guide
-│   ├── exercices.md                 ← Detailed explanation of each exercise
-│   ├── commandes.md                 ← Glossary of all Bash commands used
-│   ├── troubleshooting.md           ← Common errors and fixes
+│   ├── installation.md              ← Guide d'installation
+│   ├── exercices.md                 ← Explication détaillée de chaque exercice
+│   ├── commandes.md                 ← Glossaire de toutes les commandes Bash utilisées
+│   ├── troubleshooting.md           ← Erreurs fréquentes et solutions
 │   └── screenshots/
 │       └── README.md
 │
 └── tests/
-    ├── README.md                    ← Test suite documentation
-    └── test_scripts.sh              ← Automated tests (no user files modified)
+    ├── README.md                    ← Documentation de la suite de tests
+    └── test_scripts.sh              ← Tests automatisés (aucun fichier utilisateur modifié)
 ```
 
 ---
 
-## Requirements
+## Prérequis
 
-| Tool | Purpose | Check |
-|------|---------|-------|
-| Bash ≥ 4.0 | Script interpreter | `bash --version` |
+| Outil | Rôle | Vérification |
+|-------|------|--------------|
+| Bash ≥ 4.0 | Interpréteur de scripts | `bash --version` |
 | GNU Coreutils | `cp`, `mv`, `mkdir`, `chmod`, `date`, `cut`, `wc`, `basename` | `ls --version` |
-| GNU grep | Pattern matching | `grep --version` |
-| GNU tar | Archive creation | `tar --version` |
-| Git | Clone the repository | `git --version` |
+| GNU grep | Recherche de motifs | `grep --version` |
+| GNU tar | Création d'archives | `tar --version` |
+| Git | Cloner le dépôt | `git --version` |
 
-All tools are present by default on **Ubuntu 20.04 LTS and later**.  
-ShellCheck is optional but recommended: `sudo apt install shellcheck`
+Tous ces outils sont installés par défaut sur **Ubuntu 20.04 LTS et versions ultérieures**.  
+ShellCheck est facultatif mais recommandé : `sudo apt install shellcheck`
 
 ---
 
 ## Installation
 
 ```bash
-# 1. Clone the repository
+# 1. Cloner le dépôt
 git clone https://github.com/Ayoub-glitsh/TP4_Automatisation_Bash_2026-2027.git
 cd TP4_Automatisation_Bash_2026-2027
 
-# 2. Make all scripts executable
+# 2. Rendre tous les scripts exécutables
 find scripts/ tests/ -name "*.sh" -exec chmod +x {} \;
 
-# 3. Verify syntax
+# 3. Vérifier la syntaxe
 bash -n scripts/exercice-01/diagnostic_poste.sh
 bash -n scripts/exercice-02/controle_fichier.sh
 bash -n scripts/exercice-03/tri_mensuel.sh
@@ -124,32 +119,32 @@ bash -n scripts/exercice-04/lot_bons_commande.sh
 bash -n scripts/exercice-05/sauvegarde_service.sh
 ```
 
-See [docs/installation.md](docs/installation.md) for the full setup guide.
+Consultez [docs/installation.md](docs/installation.md) pour le guide complet.
 
 ---
 
-## Execution Guide
+## Guide d'exécution
 
-### Exercise 1 — System Audit (`diagnostic_poste.sh`)
+### Exercice 1 — Audit du poste (`diagnostic_poste.sh`)
 
-**First run**
-![Exercise 1 — first run](docs/screenshots/ex1-first-run.svg)
+**Première exécution**
+![Exercice 1 — première exécution](docs/screenshots/ex1-first-run.svg)
 
-**Second run**
-![Exercise 1 — second run](docs/screenshots/ex1-second-run.svg)
+**Deuxième exécution**
+![Exercice 1 — deuxième exécution](docs/screenshots/ex1-second-run.svg)
 
-**What it does:**  
-Displays a formatted header with `$USER`, `$HOSTNAME`, `$HOME`, and a random session ID.
-Checks whether `$HOME/Archives_Compta` exists, creates it if not, then appends a
-timestamped size/duration entry to `audit_poste.log`.
+**Ce que fait le script :**  
+Affiche un en-tête formaté avec `$USER`, `$HOSTNAME`, `$HOME` et un identifiant de session
+aléatoire. Vérifie si `$HOME/Archives_Compta` existe, le crée si nécessaire, puis ajoute
+une entrée horodatée (taille et durée) dans `audit_poste.log`.
 
-**Key concepts:** environment variables, `if/else`, `[ -d ]`, `du -sh`, `$()`, `>>`, `$SECONDS`
+**Concepts clés :** variables d'environnement, `if/else`, `[ -d ]`, `du -sh`, `$()`, `>>`, `$SECONDS`
 
 ```bash
 bash scripts/exercice-01/diagnostic_poste.sh
 ```
 
-**First run — expected output:**
+**Première exécution — sortie attendue :**
 ```
 ==========================================
           AUDIT DU POSTE — TP4
@@ -166,12 +161,12 @@ Durée d'exécution   : 0s
 ==========================================
 ```
 
-**Second run — expected output (directory already exists):**
+**Deuxième exécution — sortie attendue (répertoire déjà présent) :**
 ```
 Répertoire d'archives déjà prêt
 ```
 
-**Log file** (`~/Archives_Compta/audit_poste.log`):
+**Fichier journal** (`~/Archives_Compta/audit_poste.log`) :
 ```
 2026-12-22 14:13:49 | session 20428 | taille : 56K | durée : 0s
 2026-12-22 14:13:52 | session 16213 | taille : 60K | durée : 0s
@@ -179,44 +174,44 @@ Répertoire d'archives déjà prêt
 
 ---
 
-### Exercise 2 — File Integrity Check (`controle_fichier.sh`)
+### Exercice 2 — Contrôle d'intégrité (`controle_fichier.sh`)
 
-![Exercise 2 — all cases](docs/screenshots/ex2-all-cases.svg)
+![Exercice 2 — tous les cas](docs/screenshots/ex2-all-cases.svg)
 
-**What it does:**  
-Takes one argument and applies a four-branch decision tree to validate the target
-before any accounting process runs.
+**Ce que fait le script :**  
+Reçoit un argument et applique un arbre de décision à quatre branches pour valider
+la cible avant tout traitement comptable.
 
-**Key concepts:** `$1`, `[ -z ]`, `[ ! -e ]`, `[ -d ]`, `[ -f ]`, `[ -s ]`, `[ -r ]`,
+**Concepts clés :** `$1`, `[ -z ]`, `[ ! -e ]`, `[ -d ]`, `[ -f ]`, `[ -s ]`, `[ -r ]`,
 `if/elif/else`, `&&`, `||`, `grep`, `wc -l`, `exit 1`
 
 ```bash
-bash scripts/exercice-02/controle_fichier.sh <target>
+bash scripts/exercice-02/controle_fichier.sh <cible>
 ```
 
-| Test case | Command | Expected output |
-|-----------|---------|----------------|
-| No argument | `bash ... controle_fichier.sh` | `Erreur : Argument manquant ou cible introuvable` |
-| Non-existent | `bash ... controle_fichier.sh ghost.csv` | `Erreur : Argument manquant ou cible introuvable` |
-| Directory | `bash ... controle_fichier.sh Dossier_Test/` | `Attention : Il s'agit d'un dossier, pas d'un fichier` |
-| Empty file | `bash ... controle_fichier.sh vide.csv` | `Fichier rejeté (vide ou illisible)` |
-| Valid CSV | `bash ... controle_fichier.sh examples/ventes_mars.csv` | `Fichier valide : 2 facture(s) impayée(s) détectée(s)` |
-| Unreadable | after `chmod u-r file.csv` | `Fichier rejeté (vide ou illisible)` |
+| Cas de test | Commande | Sortie attendue |
+|-------------|----------|----------------|
+| Sans argument | `bash ... controle_fichier.sh` | `Erreur : Argument manquant ou cible introuvable` |
+| Cible inexistante | `bash ... controle_fichier.sh ghost.csv` | `Erreur : Argument manquant ou cible introuvable` |
+| Répertoire | `bash ... controle_fichier.sh Dossier_Test/` | `Attention : Il s'agit d'un dossier, pas d'un fichier` |
+| Fichier vide | `bash ... controle_fichier.sh vide.csv` | `Fichier rejeté (vide ou illisible)` |
+| CSV valide | `bash ... controle_fichier.sh examples/ventes_mars.csv` | `Fichier valide : 2 facture(s) impayée(s) détectée(s)` |
+| Non lisible | après `chmod u-r fichier.csv` | `Fichier rejeté (vide ou illisible)` |
 
 ---
 
-### Exercise 3 — Batch CSV Sorting (`tri_mensuel.sh`)
+### Exercice 3 — Tri et sécurisation des fichiers CSV (`tri_mensuel.sh`)
 
-![Exercise 3 — tri mensuel](docs/screenshots/ex3-tri.svg)
+![Exercice 3 — tri mensuel](docs/screenshots/ex3-tri.svg)
 
-**What it does:**  
-Loops over all `.csv` files in `Boite_Reception/`. Non-empty files are copied to
-`Compta_Validee/` with permissions `640`; empty files are moved to `Quarantaine_Vides/`.
-Files with other extensions are ignored.
+**Ce que fait le script :**  
+Parcourt tous les fichiers `.csv` de `Boite_Reception/`. Les fichiers non vides sont
+copiés dans `Compta_Validee/` avec les permissions `640` ; les fichiers vides sont
+déplacés vers `Quarantaine_Vides/`. Les fichiers d'autres extensions sont ignorés.
 
-**Key concepts:** `for` loop, `*.csv` glob, `[ -s ]`, `cp`, `mv`, `chmod 640`, `basename`
+**Concepts clés :** boucle `for`, motif `*.csv`, `[ -s ]`, `cp`, `mv`, `chmod 640`, `basename`
 
-**Setup:**
+**Préparation :**
 ```bash
 mkdir -p Boite_Reception
 echo "Donnees valides" > Boite_Reception/bilan_T1.csv
@@ -225,12 +220,12 @@ touch Boite_Reception/releve_banque.csv
 touch Boite_Reception/note_interne.txt Boite_Reception/affiche.pdf
 ```
 
-**Run:**
+**Exécution :**
 ```bash
 bash scripts/exercice-03/tri_mensuel.sh
 ```
 
-**Expected output:**
+**Sortie attendue :**
 ```
 [OK] Archivé et sécurisé : bilan_T1.csv
 [OK] Archivé et sécurisé : factures_avril.csv
@@ -241,7 +236,7 @@ Tri terminé.
   Fichiers en alerte → Quarantaine_Vides/
 ```
 
-**Verify permissions:**
+**Vérification des permissions :**
 ```bash
 ls -l Compta_Validee/
 # -rw-r----- 1 ayoub ayoub 16 Dec 22 14:14 bilan_T1.csv
@@ -250,21 +245,22 @@ ls -l Compta_Validee/
 
 ---
 
-### Exercise 4 — Purchase Order Generation (`lot_bons_commande.sh`)
+### Exercice 4 — Génération de bons de commande (`lot_bons_commande.sh`)
 
-![Exercise 4 — validation and generation](docs/screenshots/ex4-validation.svg)
+![Exercice 4 — validation et génération](docs/screenshots/ex4-validation.svg)
 
-**What it does:**  
-Loop 1 (validation) keeps prompting until the user enters an integer between 1 and 20.
-Loop 2 (generation) creates `BC_2026_1.txt` through `BC_2026_N.txt` in `Bons_Commande/`.
+**Ce que fait le script :**  
+La boucle 1 (validation) redemande une saisie tant que la valeur n'est pas un entier
+compris entre 1 et 20. La boucle 2 (génération) crée les fichiers `BC_2026_1.txt`
+à `BC_2026_N.txt` dans `Bons_Commande/`.
 
-**Key concepts:** `while`, `read -p`, `-le`, `-gt`, `||`, `$((i+1))`, `$USER`, `>`
+**Concepts clés :** `while`, `read -p`, `-le`, `-gt`, `||`, `$((i+1))`, `$USER`, `>`
 
 ```bash
 bash scripts/exercice-04/lot_bons_commande.sh
 ```
 
-**Interactive session:**
+**Session interactive :**
 ```
 Nombre de bons de commande à générer (1 à 20) : -3
 Valeur refusée (-3). Veuillez saisir un entier entre 1 et 20.
@@ -275,36 +271,36 @@ Valeur acceptée : 4 bon(s) de commande à générer.
 4 bon(s) de commande généré(s) dans Bons_Commande/
 ```
 
-**Content of `Bons_Commande/BC_2026_3.txt`:**
+**Contenu de `Bons_Commande/BC_2026_3.txt` :**
 ```
 Bon de commande N° 3 | Émis par : ayoub | Statut : En attente
 ```
 
 ---
 
-### Exercise 5 — Compressed Backup (`sauvegarde_service.sh`) *(optional)*
+### Exercice 5 — Sauvegarde compressée (`sauvegarde_service.sh`) *(optionnel)*
 
-![Exercise 5 — backup](docs/screenshots/ex5-backup.svg)
+![Exercice 5 — sauvegarde](docs/screenshots/ex5-backup.svg)
 
-**What it does:**  
-Receives a directory path, counts regular files, creates a `tar.gz` archive named
-`archive_<dir>_<YYYY-MM-DD>.tar.gz`, locks it with `chmod 400`, and appends a line
-to `historique_backups.log`.
+**Ce que fait le script :**  
+Reçoit un chemin de dossier, compte les fichiers réguliers, crée une archive
+`archive_<dossier>_<AAAA-MM-JJ>.tar.gz`, la verrouille avec `chmod 400` et ajoute
+une ligne de suivi dans `historique_backups.log`.
 
-**Key concepts:** `$1`, `[ -d ]`, `for` counter, `tar -czf`, `date +%F`,
+**Concepts clés :** `$1`, `[ -d ]`, compteur `for`, `tar -czf`, `date +%F`,
 `chmod 400`, `>>`, `exit 0/1`
 
 ```bash
-bash scripts/exercice-05/sauvegarde_service.sh <directory>
+bash scripts/exercice-05/sauvegarde_service.sh <dossier>
 ```
 
-| Test case | Command | Expected output |
-|-----------|---------|----------------|
-| No argument | `bash ... sauvegarde_service.sh` | `Usage : ./sauvegarde_service.sh <dossier>` |
-| Empty directory | `bash ... sauvegarde_service.sh Dossier_Test` | `Sauvegarde annulée : le dossier est vide` |
-| Valid directory | `bash ... sauvegarde_service.sh Compta_Validee` | `Sauvegarde réussie : archive_Compta_Validee_2026-12-22.tar.gz (2 fichier(s))` |
+| Cas de test | Commande | Sortie attendue |
+|-------------|----------|----------------|
+| Sans argument | `bash ... sauvegarde_service.sh` | `Usage : ./sauvegarde_service.sh <dossier>` |
+| Dossier vide | `bash ... sauvegarde_service.sh Dossier_Test` | `Sauvegarde annulée : le dossier est vide` |
+| Dossier valide | `bash ... sauvegarde_service.sh Compta_Validee` | `Sauvegarde réussie : archive_Compta_Validee_2026-12-22.tar.gz (2 fichier(s))` |
 
-**Inspect the archive:**
+**Inspecter l'archive :**
 ```bash
 tar -tzf archive_Compta_Validee_2026-12-22.tar.gz
 # Compta_Validee/
@@ -312,7 +308,7 @@ tar -tzf archive_Compta_Validee_2026-12-22.tar.gz
 # Compta_Validee/factures_avril.csv
 ```
 
-**Check permissions:**
+**Vérifier les permissions :**
 ```bash
 ls -l archive_Compta_Validee_*.tar.gz
 # -r-------- 1 ayoub ayoub 212 Dec 22 14:15 archive_Compta_Validee_2026-12-22.tar.gz
@@ -320,100 +316,101 @@ ls -l archive_Compta_Validee_*.tar.gz
 
 ---
 
-## Security and Permissions
+## Sécurité et permissions
 
-### Why permissions matter
+### Pourquoi les permissions sont importantes
 
-| Permission | Octal | String | Use case |
-|------------|-------|--------|----------|
-| Read + Write for owner, Read for group | 640 | `rw-r-----` | Validated accounting CSV files |
-| Read-only for owner | 400 | `r--------` | Compressed backup archives |
+| Permission | Octal | Chaîne | Cas d'usage |
+|------------|-------|--------|-------------|
+| Lecture + Écriture propriétaire, Lecture groupe | 640 | `rw-r-----` | Fichiers CSV comptables validés |
+| Lecture seule propriétaire | 400 | `r--------` | Archives de sauvegarde compressées |
 
-### 640 — Validated accounting files
+### 640 — Fichiers comptables validés
 
 ```
 rw-r-----
 ^^^
-|||__ others : no access       → external users cannot read the data
-||___ group  : read only       → colleagues in the same group can consult
-|____ owner  : read + write    → only the owner can modify
+|||__ autres : aucun droit     → les utilisateurs externes ne peuvent pas lire
+||___ groupe : lecture seule   → les collègues du même groupe peuvent consulter
+|____ owner  : lecture+écriture→ seul le propriétaire peut modifier
 ```
 
-### 400 — Backup archives
+### 400 — Archives de sauvegarde
 
 ```
 r--------
 ^^^
-|||__ others : no access       → nobody else can touch the archive
-||___ group  : no access
-|____ owner  : read only       → prevents accidental overwrite
+|||__ autres : aucun droit     → personne d'autre ne peut toucher l'archive
+||___ groupe : aucun droit
+|____ owner  : lecture seule   → protège contre l'écrasement accidentel
 ```
 
-### Never run unknown scripts with sudo
+### Ne jamais exécuter un script inconnu avec sudo
 
-Running a script as root with `sudo` gives it unrestricted access to the entire system.
-Always read and understand a script before executing it with elevated privileges.
+Lancer un script en tant que root avec `sudo` lui donne un accès illimité à tout le
+système. Lisez et comprenez toujours un script avant de l'exécuter avec des privilèges élevés.
 
 ---
 
-## Running the Tests
+## Exécution des tests
 
 ```bash
 bash tests/test_scripts.sh
 ```
 
-The test suite performs syntax checks on all scripts, then runs functional tests for
-Exercises 2, 3, and 5 inside a temporary directory. No user files are created or modified.
+La suite de tests vérifie la syntaxe de tous les scripts, puis exécute des tests
+fonctionnels pour les exercices 2, 3 et 5 dans un répertoire temporaire.
+Aucun fichier utilisateur n'est créé ni modifié.
 
-See [tests/README.md](tests/README.md) for a full description of what is tested.
+Consultez [tests/README.md](tests/README.md) pour la description complète des tests.
 
 ---
 
 ## Documentation
 
-| File | Contents |
-|------|----------|
-| [docs/installation.md](docs/installation.md) | Step-by-step setup guide |
-| [docs/exercices.md](docs/exercices.md) | Concept explanations per exercise |
-| [docs/commandes.md](docs/commandes.md) | Glossary of all Bash commands used |
-| [docs/troubleshooting.md](docs/troubleshooting.md) | Common errors and solutions |
+| Fichier | Contenu |
+|---------|---------|
+| [docs/installation.md](docs/installation.md) | Guide d'installation pas à pas |
+| [docs/exercices.md](docs/exercices.md) | Explication des concepts par exercice |
+| [docs/commandes.md](docs/commandes.md) | Glossaire de toutes les commandes Bash utilisées |
+| [docs/troubleshooting.md](docs/troubleshooting.md) | Erreurs fréquentes et solutions |
 
 ---
 
-## Academic Context
+## Contexte académique
 
-| Field | Value |
-|-------|-------|
-| University | Université Moulay Ismaïl |
-| Faculty | Faculté d'Économie et de Gestion — Errachidia |
-| Programme | Licence : Informatique Appliquée à la Gestion (S5) |
+| Champ | Valeur |
+|-------|--------|
+| Université | Université Moulay Ismaïl |
+| Faculté | Faculté d'Économie et de Gestion — Errachidia |
+| Filière | Licence : Informatique Appliquée à la Gestion (S5) |
 | Module | Systèmes d'exploitation |
-| Academic year | 2026/2027 |
-| Author | Ayoub Aguear |
-| Environment | Ubuntu 24.04 LTS — Bash — GNOME Terminal |
+| Année universitaire | 2026/2027 |
+| Auteur | Ayoub Aguear |
+| Environnement | Ubuntu 24.04 LTS — Bash — GNOME Terminal |
 
 ---
 
-## Contributing
+## Contribuer
 
-Contributions, corrections, and improvements are welcome.
+Les contributions, corrections et améliorations sont les bienvenues.
 
-1. Fork the repository.
-2. Create a feature branch: `git checkout -b fix/exercise-2-edge-case`
-3. Commit your changes with a clear message.
-4. Open a pull request describing what you changed and why.
+1. Forkez le dépôt.
+2. Créez une branche : `git checkout -b fix/exercice-2-cas-limite`
+3. Committez vos modifications avec un message clair.
+4. Ouvrez une pull request en décrivant ce que vous avez changé et pourquoi.
 
-Please run `bash tests/test_scripts.sh` and `bash -n <script>` before submitting.
-
----
-
-## License
-
-This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
+Pensez à exécuter `bash tests/test_scripts.sh` et `bash -n <script>` avant de soumettre.
 
 ---
 
-## Push to GitHub
+## Licence
+
+Ce projet est distribué sous licence **MIT** — voir [LICENSE](LICENSE) pour les détails.
+
+---
+
+## Pousser sur GitHub
 
 ```bash
 cd /home/ayoub/Desktop/TP4_Automatisation_Bash_2026-2027
