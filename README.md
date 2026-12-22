@@ -377,6 +377,30 @@ Consultez [tests/README.md](tests/README.md) pour la description complète des t
 
 ---
 
+## Rapport du TP4
+
+> **GitHub bloque les `<iframe>` dans les fichiers README.**  
+> Le lecteur PDF avec défilement est hébergé sur **GitHub Pages** et s'ouvre en un clic.
+
+<div align="center">
+
+### 📄 Consulter le rapport complet
+
+[![Ouvrir le rapport PDF](https://img.shields.io/badge/📄_Rapport_PDF-Ouvrir_le_lecteur-238636?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://ayoub-glitsh.github.io/TP4_Automatisation_Bash_2026-2027/docs/viewer.html)
+
+</div>
+
+Le lecteur intégré propose :
+- 📜 Défilement vertical page par page
+- ⬇️ Bouton de téléchargement direct
+- 🎨 Interface sombre cohérente avec le dépôt (thème GitHub Dark)
+- 📋 Barre d'informations académiques sous le document
+
+> **Pour ajouter le PDF :** déposez votre fichier dans `docs/` sous le nom
+> `TP4-Automatisation-Bash-Ayoub.pdf`, puis faites un `git push`.
+
+---
+
 ## Contexte académique
 
 | Champ | Valeur |

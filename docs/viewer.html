@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TP4 — Automatisation complète en Bash · Rapport</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d1117;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      color: #f0f6fc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 40px;
+    }
+
+    /* ── Header ─────────────────────────────────────────────── */
+    header {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 36px; height: 36px;
+      background: #238636;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+
+    .brand-text { font-size: 15px; font-weight: 600; color: #f0f6fc; }
+    .brand-sub  { font-size: 12px; color: #8b949e; }
+
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px;
+      background: #21262d;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      color: #c9d1d9;
+      text-decoration: none;
+      font-size: 13px;
+      transition: background .15s, border-color .15s;
+    }
+    .btn-back:hover { background: #30363d; border-color: #8b949e; }
+
+    /* ── PDF window ──────────────────────────────────────────── */
+    .pdf-container {
+      width: 100%;
+      max-width: 960px;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,.5);
+    }
+
+    /* macOS-style title bar */
+    .titlebar {
+      height: 44px;
+      background: #21262d;
+      border-bottom: 1px solid #30363d;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+    .dot-red    { background: #ff5f56; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green  { background: #27c93f; }
+
+    .titlebar-center {
+      flex: 1;
+      text-align: center;
+      font-size: 13px;
+      color: #8b949e;
+      pointer-events: none;
+    }
+
+    .titlebar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-dl {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px;
+      background: #238636;
+      border: 1px solid #2ea043;
+      border-radius: 5px;
+      color: #fff;
+      font-size: 12px;
+      text-decoration: none;
+      transition: background .15s;
+    }
+    .btn-dl:hover { background: #2ea043; }
+
+    /* PDF iframe */
+    .pdf-frame {
+      display: block;
+      width: 100%;
+      height: 820px;
+      border: none;
+      background: #fff;
+    }
+
+    /* fallback message shown when PDF doesn't load */
+    .pdf-fallback {
+      display: none;
+      padding: 48px 24px;
+      text-align: center;
+      color: #8b949e;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .pdf-fallback a { color: #58a6ff; }
+
+    /* ── Meta strip under the PDF ────────────────────────────── */
+    .meta-strip {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .meta-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .meta-card .label {
+      font-size: 11px;
+      color: #8b949e;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-bottom: 4px;
+    }
+
+    .meta-card .value {
+      font-size: 13px;
+      color: #f0f6fc;
+      font-weight: 500;
+    }
+
+    /* ── Footer ──────────────────────────────────────────────── */
+    footer {
+      margin-top: 36px;
+      font-size: 12px;
+      color: #484f58;
+      text-align: center;
+    }
+    footer a { color: #58a6ff; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a class="brand" href="../README.md">
+      <div class="brand-icon">📄</div>
+      <div>
+        <div class="brand-text">TP4 — Automatisation complète en Bash</div>
+        <div class="brand-sub">Université Moulay Ismaïl · FEG Errachidia · 2026/2027</div>
+      </div>
+    </a>
+    <a class="btn-back"
+       href="https://github.com/Ayoub-glitsh/TP4_Automatisation_Bash_2026-2027">
+      ← Retour au dépôt GitHub
+    </a>
+  </header>
+
+  <!-- PDF window -->
+  <div class="pdf-container">
+
+    <div class="titlebar">
+      <span class="dot dot-red"></span>
+      <span class="dot dot-yellow"></span>
+      <span class="dot dot-green"></span>
+      <span class="titlebar-center">
+        TP4-Automatisation-Bash-Ayoub.pdf
+      </span>
+      <div class="titlebar-actions">
+        <a class="btn-dl" href="TP4-Automatisation-Bash-Ayoub.pdf" download>
+          ⬇ Télécharger
+        </a>
+      </div>
+    </div>
+
+    <iframe
+      class="pdf-frame"
+      id="pdfFrame"
+      src="TP4-Automatisation-Bash-Ayoub.pdf#toolbar=1&navpanes=0&scrollbar=1&view=FitH"
+      title="TP4 — Automatisation complète en Bash"
+      onload="document.getElementById('fallback').style.display='none'"
+      onerror="document.getElementById('fallback').style.display='block';
+               document.getElementById('pdfFrame').style.display='none'">
+    </iframe>
+
+    <div class="pdf-fallback" id="fallback">
+      <p>⚠️ Votre navigateur n'a pas pu afficher le PDF directement.</p>
+      <p style="margin-top:12px">
+        <a href="TP4-Automatisation-Bash-Ayoub.pdf">
+          Cliquez ici pour ouvrir ou télécharger le fichier PDF.
+        </a>
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Meta strip -->
+  <div class="meta-strip">
+    <div class="meta-card">
+      <div class="label">Auteur</div>
+      <div class="value">Ayoub Aguear</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Module</div>
+      <div class="value">Systèmes d'exploitation</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Filière</div>
+      <div class="value">Licence IAG — S5</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Université</div>
+      <div class="value">Université Moulay Ismaïl</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Année universitaire</div>
+      <div class="value">2026 / 2027</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Environnement</div>
+      <div class="value">Ubuntu 24.04 LTS · Bash</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>
+      Code source disponible sur
+      <a href="https://github.com/Ayoub-glitsh/TP4_Automatisation_Bash_2026-2027">
+        GitHub — Ayoub-glitsh/TP4_Automatisation_Bash_2026-2027
+      </a>
+    </p>
+  </footer>
+
+</body>
+</html>
