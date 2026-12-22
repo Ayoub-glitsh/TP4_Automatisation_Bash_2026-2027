@@ -6,6 +6,17 @@
 ![License](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Statut](https://img.shields.io/badge/Statut-Complet-brightgreen)
 
+
+
+
+<p align="center">
+  <img src="https://res.cloudinary.com/wemlub7x/image/upload/v1797959962/Screenshot_From_2026-12-22_17-14-25_otqomt.png" width="900" alt="Capture d'écran">
+</p>
+
+
+
+
+
 > Cinq scripts Bash pratiques couvrant l'audit système, la validation de fichiers,
 > les permissions, les boucles, la validation de saisie et la sauvegarde automatisée
 > sous Ubuntu Linux.
