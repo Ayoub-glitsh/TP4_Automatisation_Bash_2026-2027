@@ -396,8 +396,14 @@ Le lecteur intégré propose :
 - 🎨 Interface sombre cohérente avec le dépôt (thème GitHub Dark)
 - 📋 Barre d'informations académiques sous le document
 
-> **Pour ajouter le PDF :** déposez votre fichier dans `docs/` sous le nom
-> `TP4-Automatisation-Bash-Ayoub.pdf`, puis faites un `git push`.
+> **Pour ajouter votre rapport PDF :** déposez votre fichier dans `docs/` sous le nom
+> `TP4-Automatisation-Bash-Ayoub.pdf` (ou adaptez le nom dans `viewer.html`),
+> puis committez et poussez :
+> ```bash
+> git add docs/votre-rapport.pdf
+> git commit -m "docs: ajouter le rapport PDF"
+> git push
+> ```
 
 ---
 
@@ -434,14 +440,29 @@ Ce projet est distribué sous licence **MIT** — voir [LICENSE](LICENSE) pour l
 
 ---
 
-## Pousser sur GitHub
+## Cloner et publier ce dépôt
+
+Si vous souhaitez utiliser ce projet comme base pour votre propre travail :
 
 ```bash
-cd /home/ayoub/Desktop/TP4_Automatisation_Bash_2026-2027
+# 1. Cloner le dépôt
+git clone https://github.com/Ayoub-glitsh/TP4_Automatisation_Bash_2026-2027.git
+cd TP4_Automatisation_Bash_2026-2027
+
+# 2. Rendre les scripts exécutables
+find scripts/ tests/ -name "*.sh" -exec chmod +x {} \;
+```
+
+Si vous repartez d'une copie locale vierge et souhaitez la publier sur votre propre compte :
+
+```bash
+# Initialiser Git dans votre dossier de travail
 git init
 git add .
 git commit -m "Initial commit: TP4 Automatisation complète en Bash"
-git remote add origin https://github.com/Ayoub-glitsh/TP4_Automatisation_Bash_2026-2027.git
+
+# Remplacez VOTRE-USERNAME et VOTRE-REPO par vos propres valeurs
+git remote add origin https://github.com/VOTRE-USERNAME/VOTRE-REPO.git
 git branch -M main
 git push -u origin main
 ```
