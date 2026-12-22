@@ -418,10 +418,10 @@ Consultez [tests/README.md](tests/README.md) pour la description complète des t
 </div>
 
 Le lecteur intégré propose :
-- 📜 Défilement vertical page par page
-- ⬇️ Bouton de téléchargement direct
-- 🎨 Interface sombre cohérente avec le dépôt (thème GitHub Dark)
-- 📋 Barre d'informations académiques sous le document
+-  Défilement vertical page par page
+-  Bouton de téléchargement direct
+-  Interface sombre cohérente avec le dépôt (thème GitHub Dark)
+-  Barre d'informations académiques sous le document
 
 > **Pour ajouter votre rapport PDF :** déposez votre fichier dans `docs/` sous le nom
 > `TP4-Automatisation-Bash-Ayoub.pdf` (ou adaptez le nom dans `viewer.html`),
