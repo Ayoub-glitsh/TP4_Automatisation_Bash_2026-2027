@@ -3,12 +3,6 @@
 
 
 
-
-
-
-
-
-
 # TP4 — Automatisation complète en Bash
 
 ![Bash](https://img.shields.io/badge/Shell-Bash-4EAA25?logo=gnubash&logoColor=white)
