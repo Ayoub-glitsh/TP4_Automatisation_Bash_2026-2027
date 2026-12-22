@@ -1,3 +1,6 @@
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1000&color=2F81F7&center=true&vCenter=true&width=700&lines=TP4+%E2%80%94+Automatisation+compl%C3%A8te+en+Bash" alt="TP4 — Automatisation complète en Bash" />
+
+
 # TP4 — Automatisation complète en Bash
 
 ![Bash](https://img.shields.io/badge/Shell-Bash-4EAA25?logo=gnubash&logoColor=white)
